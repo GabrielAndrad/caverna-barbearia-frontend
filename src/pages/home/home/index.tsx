@@ -6,6 +6,7 @@ import Schedule from './schedule'
 import store from '../../../store/home-store'
 import CarrouselComponent from './carrousel'
 import ambiente from '../../../assets/visual/ambiente.png'
+import heroArt from '../../../assets/visual/hero.png'
 
 interface IProps {
   changeMenu: (menu) => void
@@ -36,16 +37,19 @@ const Home: React.FunctionComponent<IProps> = ({
         </button>
       </header>
       <div className="landing__hero">
-        <div className="landing__brand">
-          <h1 className="landing__title">CAVERNA <span>BARBEARIA</span></h1>
-          <p className="landing__tagline">AGENDE SEU HORÁRIO AQUI</p>
-        </div>
-        <div className="landing__actions">
-          <button type="button" className="btn btn--primary btn--block" onClick={() => setShowSchedule(true)}>
-            <svg className="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 9h18" /></svg>
-            Agendar agora
-          </button>
-          <button type="button" className="btn btn--ghost btn--block" onClick={() => changeMenu('my-account')}>Sou cliente - entrar</button>
+        <img className="landing__hero-art" src={heroArt} alt="" />
+        <div className="landing__hero-copy">
+          <div className="landing__brand">
+            <h1 className="landing__title">CAVERNA <span>BARBEARIA</span></h1>
+            <p className="landing__tagline">AGENDE SEU HORÁRIO AQUI</p>
+          </div>
+          <div className="landing__actions">
+            <button type="button" className="btn btn--primary btn--block" onClick={() => setShowSchedule(true)}>
+              <svg className="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 9h18" /></svg>
+              Agendar agora
+            </button>
+            <button type="button" className="btn btn--ghost btn--block" onClick={() => changeMenu('my-account')}>Sou cliente - entrar</button>
+          </div>
         </div>
       </div>
       <div className="landing__extra">
