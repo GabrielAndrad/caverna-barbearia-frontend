@@ -2,7 +2,7 @@
 .card-schedule-flex {
   width: 100%;
   min-height: 100%;
-  background: linear-gradient(to bottom, #000 0%, #000 38%, #3f1503 74%, #f9530b 100%);
+  background: linear-gradient(to bottom, #000 0%, #000 38%, #3f1503 74%, #d95023 100%);
   color: var(--white);
   padding: 1.25rem 1rem 2rem;
   box-sizing: border-box;
@@ -178,7 +178,7 @@
 @media screen and (max-width: 900px) {
   .card-schedule-flex,
   .card-schedule {
-    background: linear-gradient(to bottom, #000 0%, #000 38%, #3f1503 74%, #f9530b 100%);
+    background: linear-gradient(to bottom, #000 0%, #000 38%, #3f1503 74%, #d95023 100%);
     padding: 1rem;
   }
 

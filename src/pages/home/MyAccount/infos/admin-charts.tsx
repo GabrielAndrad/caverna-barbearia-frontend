@@ -56,7 +56,7 @@ const PeriodChart: React.FunctionComponent<{ metrics: AdminMetrics }> = ({ metri
             )
           }}
         />
-        <Bar yAxisId="qty" dataKey="quantidade" fill="#f9530b" radius={[4, 4, 0, 0]} barSize={12} />
+        <Bar yAxisId="qty" dataKey="quantidade" fill="#d95023" radius={[4, 4, 0, 0]} barSize={12} />
         <Line yAxisId="money" dataKey="receita" stroke="#ffffff" strokeWidth={2} dot={{ r: 2, fill: '#ffffff' }} />
       </ComposedChart>
     </ResponsiveContainer>
@@ -85,7 +85,7 @@ const HourChart: React.FunctionComponent<{ metrics: AdminMetrics }> = ({ metrics
             )
           }}
         />
-        <Bar dataKey="quantidade" fill="#f9530b" radius={[4, 4, 0, 0]} barSize={14} />
+        <Bar dataKey="quantidade" fill="#d95023" radius={[4, 4, 0, 0]} barSize={14} />
       </BarChart>
     </ResponsiveContainer>
   </article>
@@ -113,7 +113,7 @@ const ServiceChart: React.FunctionComponent<{ metrics: AdminMetrics }> = ({ metr
             )
           }}
         />
-        <Bar dataKey="receita" fill="#f9530b" radius={[0, 6, 6, 0]} barSize={14} />
+        <Bar dataKey="receita" fill="#d95023" radius={[0, 6, 6, 0]} barSize={14} />
       </BarChart>
     </ResponsiveContainer>
   </article>

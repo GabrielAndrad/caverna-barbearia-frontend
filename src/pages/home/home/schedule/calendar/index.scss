@@ -101,7 +101,7 @@
 }
 
 .react-calendar__tile--now {
-  background: rgba(249, 83, 11, 0.18);
+  background: var(--orange-dim);
 }
 
 .react-calendar__tile--active,
