@@ -202,7 +202,7 @@ main {
 .landing-header__user {
   width: 2.4rem;
   height: 2.4rem;
-  background: #000000;
+  background: #f9530b;
   display: grid;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.8);
