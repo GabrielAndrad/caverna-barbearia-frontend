@@ -220,6 +220,7 @@ main {
   display: block;
   width: 100%;
   height: auto;
+  margin-top: 7rem;
   pointer-events: none;
 }
 
