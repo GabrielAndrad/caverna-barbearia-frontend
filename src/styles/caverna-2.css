@@ -148,11 +148,6 @@ main {
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  height: 100svh;
-  min-height: 100svh;
-  max-height: 100svh;
   overflow: hidden;
   background:
     linear-gradient(
@@ -222,23 +217,20 @@ main {
 .landing-header__user { font-size: .7rem; font-weight: 800; }
 
 .landing__hero-art {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
+  display: block;
   width: 100%;
-  height: 100%;
-  margin: 0;
-  object-fit: contain;
-  object-position: center bottom;
+  height: auto;
+  margin-top: 2.5rem;
   pointer-events: none;
 }
 
 .landing__hero-copy {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 2;
+  height: min(100%, 100svh);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1346,11 +1338,5 @@ main {
 
   .screen {
     min-height: min(900px, calc(100dvh - 4rem));
-  }
-
-  .landing__hero {
-    height: min(900px, calc(100dvh - 4rem));
-    min-height: min(900px, calc(100dvh - 4rem));
-    max-height: min(900px, calc(100dvh - 4rem));
   }
 }
