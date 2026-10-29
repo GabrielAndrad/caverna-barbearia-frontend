@@ -36,11 +36,13 @@
 html,
 body {
   min-height: 100%;
+  min-height: 100dvh;
+  background: #000;
 }
 
 body {
   font-family: var(--font-body);
-  background: #f9530b;
+  background: #000;
   color: var(--white);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -68,17 +70,17 @@ img {
 #root,
 main {
   min-height: 100dvh;
-  display: grid;
-  place-items: start center;
   width: 100%;
+  background: #000;
 }
 
 .phone {
   width: 100%;
-  max-width: var(--phone-max);
+  max-width: none;
   min-height: 100dvh;
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  background: #000;
 }
 
 .screen {
@@ -243,8 +245,8 @@ main {
 
 .landing__extra {
   margin-top: 0;
-  padding: 0 0 2rem;
-  background: linear-gradient(to bottom, #3f1503 0%, #000000 18%, #000000 100%);
+  padding: 0;
+  background: #000;
   position: relative;
   z-index: 1;
 }
@@ -812,7 +814,7 @@ main {
   background: #000000;
 }
 
-.landing-footer { padding: 2rem 1.25rem 1rem; text-align: center; background: #000; color: var(--white); }
+.landing-footer { padding: 2rem 1.25rem calc(1.5rem + var(--safe-bottom)); text-align: center; background: #000; color: var(--white); }
 .landing-footer strong { font-size: 1rem; letter-spacing: .04em; }
 .landing-footer p { margin: .35rem 0 1rem; color: var(--muted); font-size: .78rem; }
 .landing-footer__socials { display: flex; justify-content: center; gap: .75rem; margin-bottom: 1.25rem; }
@@ -1273,8 +1275,8 @@ main {
   left: 50%;
   bottom: calc(1.5rem + var(--safe-bottom));
   transform: translateX(-50%) translateY(120%);
-  max-width: calc(var(--phone-max) - 2.5rem);
   width: calc(100% - 2.5rem);
+  max-width: 24rem;
   padding: 0.95rem 1.15rem;
   border-radius: var(--radius-lg);
   background: var(--orange);
@@ -1321,22 +1323,11 @@ main {
 }
 
 @media (min-width: 768px) {
-  body {
-    padding: 2rem 0;
-  }
-
-  .phone {
-    min-height: min(900px, calc(100dvh - 4rem));
-    border-radius: 2rem;
-    border: 1px solid var(--line);
-    box-shadow:
-      0 0 0 1px rgba(255, 106, 0, 0.08),
-      0 40px 80px rgba(0, 0, 0, 0.55);
-    overflow: hidden;
-    background: var(--bg);
-  }
-
+  .phone,
   .screen {
-    min-height: min(900px, calc(100dvh - 4rem));
+    min-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
   }
 }
