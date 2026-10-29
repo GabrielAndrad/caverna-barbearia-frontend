@@ -169,13 +169,14 @@ main {
   left: 0;
   right: 0;
   z-index: 5;
+  border-bottom: 2px solid #cb3a0a;
   height: 4rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1.25rem;
   color: var(--white);
-  background: var(--orange);
+  background: #e75323;
 }
 
 .landing-header span {
