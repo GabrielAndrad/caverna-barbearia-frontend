@@ -154,7 +154,7 @@ main {
   background:
     linear-gradient(
       to bottom,
-      rgba(249, 83, 11, 0.9) 0%,
+      rgb(174 61 12) 0%,
       rgba(249, 83, 11, 0.9) 25%,
       rgba(249, 83, 11, 0.9) 48%,
       #3f1503 72%,
