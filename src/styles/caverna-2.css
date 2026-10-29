@@ -173,7 +173,7 @@ main {
   justify-content: space-between;
   padding: 0.75rem 1.25rem;
   color: var(--white);
-  background: #d74101;
+  background: #0f0d0c;
 }
 
 .landing-header span {
@@ -200,7 +200,7 @@ main {
 .landing-header__user {
   width: 2.4rem;
   height: 2.4rem;
-  background: #b13600;
+  background: #f9530b;
   display: grid;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.8);
@@ -231,7 +231,7 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 5rem 1.25rem calc(2rem + var(--safe-bottom));
+  padding: 4.35rem 1.25rem calc(2rem + var(--safe-bottom));
 }
 
 .landing__actions {
@@ -246,9 +246,21 @@ main {
   z-index: 1;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .landing__brand {
   display: flex;
-  margin-top: 35px;
+  margin-top: 0.5rem;
   flex-direction: column;
   align-items: center;
   text-align: center;

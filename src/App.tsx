@@ -2,24 +2,27 @@
 
 import React, { Component, Suspense } from 'react';
 import { BrowserRouter } from 'react-router-dom';
-import LoadingSpinner from './components/Spinner';
 // import Snowflakes from './components/Snowflakes';
-
-
 
 const Router = React.lazy(() => import('./Router'));
 
-
 class App extends Component<any, any> {
   render() {
-    console.log(Router)
     return (
       <BrowserRouter basename="/">
         {/* <Snowflakes /> */}
         <Suspense fallback={
-        <div className='center'><div className="loader"></div>
-        <div style={{position:'absolute',top:'50%',left:'30%'}}>Carregando <LoadingSpinner/></div>
-        </div>
+          <div className="quick-booking-loading">
+            <div className="quick-booking-loading__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="6" cy="18" r="2.5" />
+                <path d="M8.2 7.8L20 18M8.2 16.2L20 6" />
+              </svg>
+            </div>
+            <strong>Aguarde</strong>
+            <p>Carregando...</p>
+          </div>
         }>
           <Router />
         </Suspense>
@@ -29,4 +32,3 @@ class App extends Component<any, any> {
 }
 
 export default App;
-

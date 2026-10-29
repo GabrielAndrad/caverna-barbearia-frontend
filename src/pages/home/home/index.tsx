@@ -40,7 +40,7 @@ const Home: React.FunctionComponent<IProps> = ({
         <img className="landing__hero-art" src={heroArt} alt="" />
         <div className="landing__hero-copy">
           <div className="landing__brand">
-            <h1 className="landing__title">CAVERNA <span>BARBEARIA</span></h1>
+            <h1 className="sr-only">Caverna Barbearia</h1>
             <p className="landing__tagline">AGENDE SEU HORÁRIO AQUI</p>
           </div>
           <div className="landing__actions">
