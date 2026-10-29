@@ -175,7 +175,7 @@ main {
   justify-content: space-between;
   padding: 0.75rem 1.25rem;
   color: var(--white);
-  background: #ae3d0c;
+  background: #f9530b;
 }
 
 .landing-header span {
@@ -592,7 +592,7 @@ main {
   padding: 0.35rem 0.8rem;
   border: 1px solid rgba(255, 255, 255, 0.7);
   background: transparent;
-  font-size: 0.9rem;
+  font-size: 0.7rem;
   letter-spacing: 0.02em;
 }
 
