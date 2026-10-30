@@ -51,7 +51,7 @@ const Home: React.FunctionComponent<IProps> = ({
             <svg className="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 9h18" /></svg>
             Agendar agora
           </button>
-          <button type="button" className="btn btn--ghost btn--block" onClick={() => changeMenu('my-account')}>Sou cliente - entrar</button>
+          <button type="button" className="btn btn--ghost btn--block" onClick={() => changeMenu('my-account')}>Consultar agendamento</button>
         </div>
       </div>
       <div className="landing__extra">
