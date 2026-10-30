@@ -144,24 +144,34 @@
 }
 
 .modal-confirm {
-  background: var(--bg-card);
+  background: #161616;
   color: var(--white);
   border: 1px solid var(--line);
   width: min(22rem, calc(100% - 2rem));
   height: auto;
-  min-height: 8rem;
   left: 50%;
-  transform: translateX(-50%);
-  padding: 1.2rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 1.25rem;
+}
+
+.modal-confirm-buttons {
+  gap: 0.65rem;
 }
 
 .modal-confirm-buttons button {
+  flex: 1;
   color: var(--white);
   background: transparent;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 0.65rem 1rem;
-  margin: 0 0.35rem;
+  padding: 0.75rem 0.6rem;
+  margin: 0;
+}
+
+.modal-confirm-buttons button:last-child {
+  background: var(--orange);
+  border-color: var(--orange);
 }
 
 .modal-confirm-range {

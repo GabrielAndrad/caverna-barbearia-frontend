@@ -71,52 +71,66 @@
 }
 
 .modal-confirm-background {
-  background-color: #000;
-  opacity: 0.3;
+  background: rgba(0, 0, 0, 0.72);
+  opacity: 1;
   width: 100%;
   height: 100vh;
   position: fixed;
-  left: 0%;
-  top:0%;
+  left: 0;
+  top: 0;
   z-index: 2;
 }
 .modal-confirm{
-  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-  background-color: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  background: #161616;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  padding:10px;
-  border-radius: 8px;
+  gap: 1.15rem;
+  padding: 1.25rem;
+  border-radius: 1.1rem;
   position: fixed;
-  left:35%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   z-index: 3;
-  top:0%;
-  bottom: 0%;
-  margin: auto;
-  width: 30%;
-  height: 10vh;
+  margin: 0;
+  width: min(22rem, calc(100% - 2rem));
+  height: auto;
+  text-transform: none;
   span {
-    font-size: 16px;
-    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin: 0;
+    text-align: center;
+    color: #fff;
   }
 
   .modal-confirm-buttons {
     display: flex;
     width: 100%;
-    display: flex;
+    gap: 0.65rem;
     align-items: center;
-    justify-content: center;
-      button {
-        border:none;
-        background-color: #fff;
-        color:#000;
-      }
+    justify-content: stretch;
+    button {
+      flex: 1;
+      margin: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.75rem 0.6rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
 
-      button:hover {
-        color:gold;
-      }
+    button:last-child {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
   }
 
 }
@@ -365,8 +379,10 @@
     }
   }
   .modal-confirm{
-    width: 80%;
-    left: 5%;
+    width: min(22rem, calc(100% - 1.5rem));
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
   .title-line {
     width: 80%;
