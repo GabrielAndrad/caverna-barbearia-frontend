@@ -93,7 +93,7 @@ main {
 
 .page-transition {
   min-height: 100dvh;
-  animation: pageIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes pageIn {
@@ -103,7 +103,7 @@ main {
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
 

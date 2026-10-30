@@ -1,5 +1,6 @@
 
 import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import LoadingSpinner from '../../../components/Spinner'
 import store from '../../../store/my-account-store'
 import './index.scss'
@@ -187,18 +188,23 @@ const MyAccount: React.FunctionComponent<IProps> = ({
         </form>
       )}
 
-      {(modalConfirm !== '0' || modalHolidays) && <div className='modal-confirm-background'></div>}
-      {modalConfirm !== '0' &&
-        <ModalConfirm
-          phoneSelected={phoneSelected}
-          modalConfirm={modalConfirm}
-          openModalConfirm={openModalConfirm}
-          filter={filter}
-        />
-      }
-      {modalHolidays &&
-        <ModalHoliday setModalHolidays={setModalHolidays} />
-      }
+      {createPortal(
+        <>
+          {(modalConfirm !== '0' || modalHolidays) && <div className='modal-confirm-background'></div>}
+          {modalConfirm !== '0' &&
+            <ModalConfirm
+              phoneSelected={phoneSelected}
+              modalConfirm={modalConfirm}
+              openModalConfirm={openModalConfirm}
+              filter={filter}
+            />
+          }
+          {modalHolidays &&
+            <ModalHoliday setModalHolidays={setModalHolidays} />
+          }
+        </>,
+        document.body
+      )}
     </section>
   )
 }
