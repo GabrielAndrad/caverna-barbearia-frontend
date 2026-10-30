@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import LoadingSpinner from '../../../components/Spinner'
 import store from '../../../store/my-account-store'
 import './index.scss'
@@ -42,13 +42,23 @@ const MyAccount: React.FunctionComponent<IProps> = ({
   const [modalConfirm, openModalConfirm] = useState('0')
   const [showData, setShowData] = useState(false)
   const [modalHolidays, setModalHolidays] = useState(false)
+  const analyticsRef = useRef<HTMLDivElement>(null)
+  const shouldScrollAnalytics = useRef(false)
 
-
-
-  const openData = (open) => {
+  const openData = (open: boolean) => {
     setShowData(open)
-
+    if (open) shouldScrollAnalytics.current = true
   }
+
+  useEffect(() => {
+    if (!shouldScrollAnalytics.current || !showData || isLoading) return
+    const node = analyticsRef.current
+    if (!node) return
+    shouldScrollAnalytics.current = false
+    requestAnimationFrame(() => {
+      node.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }, [showData, isLoading])
 
   const handleUser = (event) => {
     setPhoneSelected(event.target.value)
@@ -146,6 +156,11 @@ const MyAccount: React.FunctionComponent<IProps> = ({
               <ReactTooltip />
             </div>
           )}
+          {showData && phoneSelected === '12345678910' && (
+            <div ref={analyticsRef} className="admin-analytics">
+              <Infos schedules={schedules} filters={filter} isLoading={isLoading} />
+            </div>
+          )}
           <button type="button" className="profile-logout" onClick={reset}>Sair</button>
         </div>)}
 
@@ -171,13 +186,6 @@ const MyAccount: React.FunctionComponent<IProps> = ({
           }>Esqueceu seu ID? Clique aqui.</button>
         </form>
       )}
-
-      {showData &&  phoneSelected === '12345678910' && showSchedule &&(
-        <div>
-          <Infos schedules={schedules} filters={filter} isLoading={isLoading} />
-        </div>
-      )}
-
 
       {(modalConfirm !== '0' || modalHolidays) && <div className='modal-confirm-background'></div>}
       {modalConfirm !== '0' &&
