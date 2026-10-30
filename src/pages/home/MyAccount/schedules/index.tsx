@@ -5,22 +5,25 @@ interface IProps {
   openModalConfirm: (open) => void
 }
 
+const toScheduleDate = (item) => {
+  const partesData = String(item.date || '').split('/')
+  const data = new Date(+partesData[2], +partesData[1] - 1, +partesData[0])
+  const hour = String(item.hour || '0:0:0').split(':')
+  data.setHours(+hour[0] || 0, +hour[1] || 0, +hour[2] || 0)
+  return data
+}
+
 const sortSchedules = (items) => {
   return [...items].sort((a, b) => {
-    if (+a.hour.split(':')[0] === +b.hour.split(':')[0]) {
-      return +a.hour.split(':')[1] - +b.hour.split(':')[1]
-    }
-    return +a.hour.split(':')[0] - +b.hour.split(':')[0]
+    const aTime = toScheduleDate(a).getTime()
+    const bTime = toScheduleDate(b).getTime()
+    if (Number.isNaN(aTime)) return 1
+    if (Number.isNaN(bTime)) return -1
+    return aTime - bTime
   })
 }
 
-const isRealized = (item) => {
-  const partesData = item.date.split('/')
-  const data = new Date(+partesData[2], +partesData[1] - 1, +partesData[0])
-  const hour = item.hour.split(':')
-  data.setHours(hour[0], hour[1], hour[2])
-  return data < new Date()
-}
+const isRealized = (item) => toScheduleDate(item) < new Date()
 
 const Schedules: React.FunctionComponent<IProps> = ({
   schedules,
