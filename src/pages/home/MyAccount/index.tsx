@@ -90,25 +90,34 @@ const MyAccount: React.FunctionComponent<IProps> = ({
             {phoneSelected === '12345678910' && <img src={clock} width="20px" height={20} style={{ borderRadius: '50%', cursor: 'pointer' }} alt="" onClick={showHolidays} />}
           </div>
           <div>
-            {phoneSelected === '12345678910' && <div className="auth-form">
-              <input
-                onChange={(event: any) => setFilter({ ...filter, search: event.target.value })}
-                type="text"
-                placeholder='Digite um texto para filtrar os agendamentos'
-                className="input-text"
-              />
-              <input
-                onChange={(event: any) => setFilter({ ...filter, inicio: event.target.value })}
-                type="date"
-                className="input-text"
-                value={filter.inicio}
-              />
-              <input
-                onChange={(event: any) => setFilter({ ...filter, fim: event.target.value })}
-                type="date"
-                className="input-text"
-                value={filter.fim}
-                placeholder="Digite seu telefone" />
+            {phoneSelected === '12345678910' && <div className="auth-form admin-filters">
+              <label>
+                Buscar
+                <input
+                  onChange={(event: any) => setFilter({ ...filter, search: event.target.value })}
+                  type="text"
+                  placeholder="Filtrar agendamentos"
+                  className="input-text"
+                />
+              </label>
+              <label>
+                Início
+                <input
+                  onChange={(event: any) => setFilter({ ...filter, inicio: event.target.value })}
+                  type="date"
+                  className="input-text"
+                  value={filter.inicio}
+                />
+              </label>
+              <label>
+                Fim
+                <input
+                  onChange={(event: any) => setFilter({ ...filter, fim: event.target.value })}
+                  type="date"
+                  className="input-text"
+                  value={filter.fim}
+                />
+              </label>
               <button
                 type="button"
                 className="btn btn--primary btn--block"

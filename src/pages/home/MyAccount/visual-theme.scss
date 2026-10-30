@@ -175,14 +175,15 @@
 }
 
 .modal-confirm-range {
-  background: var(--bg-card);
+  background: #161616;
   color: var(--white);
   border: 1px solid var(--line);
   width: min(26rem, calc(100% - 2rem));
   height: auto !important;
   left: 50%;
-  transform: translateX(-50%);
-  padding: 1rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 1.25rem;
 }
 
 @media screen and (max-width: 900px) {

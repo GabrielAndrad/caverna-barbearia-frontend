@@ -31,6 +31,12 @@ interface IProps {
   changeMenu:(menu) => void
 }
 
+const splitServiceLabel = (title: string) => {
+  const match = String(title).match(/^(.*?)\s*\(([^)]+)\)\s*$/)
+  if (!match) return { name: title, duration: '' }
+  return { name: match[1], duration: match[2] }
+}
+
 
 const Schedule:React.FunctionComponent<IProps> = ({
   changeMenu
@@ -348,17 +354,31 @@ const Schedule:React.FunctionComponent<IProps> = ({
           {topbar('Serviços', handleBack)}
           <p className="services-intro">Escolha o serviço desejado</p>
           <ul className="schedule-list">
-            {scheduleTypes.map((item) => (
-              <li key={item.id} onClick={() => handleTypes(item)} className="schedule-list-item">
-                <div className="schedule-list-item__main">
-                  <span className="schedule-list-item__icon">
-                    <img src={serviceIcons[item.id] || img} alt="" />
-                  </span>
-                  <span>{item.title}</span>
-                </div>
-                <strong>{item.value}</strong>
-              </li>
-            ))}
+            {scheduleTypes.map((item) => {
+              const { name, duration } = splitServiceLabel(item.title)
+              return (
+                <li key={item.id} onClick={() => handleTypes(item)} className="schedule-list-item">
+                  <div className="schedule-list-item__main">
+                    <span className="schedule-list-item__icon">
+                      <img src={serviceIcons[item.id] || img} alt="" />
+                    </span>
+                    <span className="schedule-list-item__copy">
+                      <span className="schedule-list-item__name">{name}</span>
+                      {duration && (
+                        <small className="schedule-list-item__duration">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="8.5" />
+                            <path d="M12 7v5l3 2" />
+                          </svg>
+                          {duration}
+                        </small>
+                      )}
+                    </span>
+                  </div>
+                  <strong>{item.value}</strong>
+                </li>
+              )
+            })}
           </ul>
         </section>
       )}
