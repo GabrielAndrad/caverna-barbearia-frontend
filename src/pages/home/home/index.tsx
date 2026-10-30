@@ -6,7 +6,8 @@ import Schedule from './schedule'
 import store from '../../../store/home-store'
 import CarrouselComponent from './carrousel'
 import ambiente from '../../../assets/visual/ambiente.png'
-import homeLogo from '../../../assets/visual/logo-home.png'
+import homeLogoMark from '../../../assets/logo/capa/LogoCavernaPNG2 (1).png'
+import homeLogoWord from '../../../assets/logo/capa/placa_barbearia-1-Photoroom.png'
 
 interface IProps {
   changeMenu: (menu) => void
@@ -41,7 +42,10 @@ const Home: React.FunctionComponent<IProps> = ({
           <h1 className="sr-only">Caverna Barbearia</h1>
           <p className="landing__tagline">AGENDE SEU HORÁRIO AQUI</p>
         </div>
-        <img className="landing__hero-logo" src={homeLogo} alt="Barbearia Caverna" />
+        <div className="landing__hero-logo">
+          <img className="landing__hero-logo-word" src={homeLogoWord} alt="" />
+          <img className="landing__hero-logo-mark" src={homeLogoMark} alt="Caverna Barbearia" />
+        </div>
         <div className="landing__actions">
           <button type="button" className="btn btn--primary btn--block" onClick={() => setShowSchedule(true)}>
             <svg className="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 9h18" /></svg>
