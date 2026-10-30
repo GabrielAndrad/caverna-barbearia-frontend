@@ -143,24 +143,21 @@ main {
   display: block;
   overflow-y: auto;
   padding: 0;
-  background: linear-gradient(to bottom, #d95023 0%, #3f1503 52%, #000000 100%);
+  background: #000000;
 }
 
 .landing__hero {
   position: relative;
   isolation: isolate;
   width: 100%;
+  height: 100svh;
   overflow: hidden;
-  background:
-    linear-gradient(
-      to bottom,
-      #d95023 0%,
-      rgba(217, 80, 35, 0.9) 25%,
-      rgba(217, 80, 35, 0.9) 48%,
-      #3f1503 72%,
-      #000000 100%
-    );
-  background-color: #000000;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  padding: 4.35rem 1.25rem calc(1.5rem + var(--safe-bottom));
+  background: #000000;
 }
 
 .landing-header {
@@ -219,25 +216,15 @@ main {
 }
 .landing-header__user { font-size: .7rem; font-weight: 800; }
 
-.landing__hero-art {
+.landing__hero-logo {
   display: block;
-  width: 100%;
+  width: min(78%, 20rem);
   height: auto;
-  margin-top: 2.5rem;
+  max-height: 100%;
+  align-self: center;
+  justify-self: center;
+  object-fit: contain;
   pointer-events: none;
-}
-
-.landing__hero-copy {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  height: min(100%, 100svh);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 4.35rem 1.25rem calc(2rem + var(--safe-bottom));
 }
 
 .landing__actions {
@@ -266,7 +253,7 @@ main {
 
 .landing__brand {
   display: flex;
-  margin-top: 0.5rem;
+  margin-top: 1.75rem;
   flex-direction: column;
   align-items: center;
   text-align: center;
@@ -311,7 +298,17 @@ main {
   overflow: hidden;
 }
 
-.calendar-screen .services-intro { margin-top: 1.25rem; }
+.calendar-screen .services-intro { margin: 0.7rem 0 0.55rem; color: rgba(255, 255, 255, 0.72); }
+.calendar-screen .section-title--spaced { margin-top: 0.7rem; margin-bottom: 0.4rem; font-size: 0.92rem; letter-spacing: 0.04em; }
+.calendar-screen .calendar-service {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0.95rem;
+  background: rgba(16, 16, 16, 0.72);
+}
+.calendar-screen .calendar-service strong { font-size: 0.78rem; line-height: 1.3; }
+.calendar-screen .calendar-service small { color: var(--orange); font-weight: 700; white-space: nowrap; }
 .quick-booking {
   display: flex;
   align-items: center;
@@ -319,9 +316,9 @@ main {
   width: 100%;
   margin: 0 0 .75rem;
   padding: .7rem .85rem;
-  border: 1px solid rgb(217 80 35 / 0%);
-  border-radius: .75rem;
-  background: rgb(18 18 18);
+  border: 1px solid rgba(217, 80, 35, 0.35);
+  border-radius: .9rem;
+  background: rgba(16, 16, 16, 0.78);
   color: var(--white);
   text-align: left;
 }
@@ -370,11 +367,11 @@ main {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin: -0.35rem 0 0.75rem;
-  color: #ffffff;
-  font-size: 0.68rem;
+  margin: 0 0 0.65rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 .time-legend span {
   display: inline-flex;
@@ -387,9 +384,9 @@ main {
   border-radius: 0.2rem;
   display: inline-block;
 }
-.time-legend__swatch--free { background: #000000; border: 1px solid rgba(255, 255, 255, 0.35); }
+.time-legend__swatch--free { background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.28); }
 .time-legend__swatch--taken { background: #585858; }
-.time-legend__swatch--selected { background: var(--orange); }
+.time-legend__swatch--selected { background: var(--orange); box-shadow: 0 0 0 2px rgba(217, 80, 35, 0.25); }
 .calendar-screen .calendar-times {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -408,11 +405,12 @@ main {
 .calendar-times .time-chip span {
   min-width: 0;
   justify-content: center;
-  padding: .65rem .25rem;
+  padding: .7rem .25rem;
   font-size: .85rem;
-  border-radius: .5rem;
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-weight: 600;
+  border-radius: .75rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
   opacity: 1;
   -webkit-text-fill-color: #ffffff;
@@ -427,6 +425,7 @@ main {
 .calendar-times .time-chip.is-active span {
   background: var(--orange);
   border-color: var(--orange);
+  box-shadow: 0 8px 16px rgba(217, 80, 35, 0.28);
   color: #ffffff;
   opacity: 1;
   -webkit-text-fill-color: #ffffff;

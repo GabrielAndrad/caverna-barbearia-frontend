@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useState } from 'react'
 import './index.scss'
 import img from '../../../../assets/logo.png'
 import degradeIcon from '../../../../assets/visual/service-icons/degrade.png'
@@ -22,6 +22,7 @@ import '../../../../../node_modules/react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
 import InputMask from 'react-input-mask';
 import ModalScheduleEnd from '../schedule-end'
+import CalendarDate from './calendar/indext'
 import { post } from '../../../../services/api'
 
 moment.locale('pt-br');
@@ -48,8 +49,6 @@ const Schedule:React.FunctionComponent<IProps> = ({
   const [modalEnd,openModalEnd]= useState('')
   const [quickLoading, setQuickLoading] = useState(false)
   const bookingDates = listBookingDates()
-  const dateCarouselRef = useRef<HTMLDivElement>(null)
-  const scrollDateRef = useRef(false)
 
   const scheduleTypes = [{
     id: 1,
@@ -199,7 +198,6 @@ const Schedule:React.FunctionComponent<IProps> = ({
           return
         }
 
-        scrollDateRef.current = true
         onChangeSelectDate(dates[index])
         getHours(dates[index])
         setScheduleSelected({
@@ -221,16 +219,6 @@ const Schedule:React.FunctionComponent<IProps> = ({
 
     search(0)
   }
-
-  useEffect(() => {
-    if (!scrollDateRef.current || !dateCarouselRef.current) return
-    const carousel = dateCarouselRef.current
-    const active = carousel.querySelector('.date-card.is-active') as HTMLElement | null
-    if (!active) return
-    scrollDateRef.current = false
-    const left = active.offsetLeft - (carousel.clientWidth - active.offsetWidth) / 2
-    carousel.scrollTo({ left: Math.max(0, left), behavior: 'smooth' })
-  }, [selectDate])
 
   const handleBack = () => {
     if (steps === 'infos' && !typeSelected.title) {
@@ -404,28 +392,13 @@ const Schedule:React.FunctionComponent<IProps> = ({
             <strong>Aguarde</strong>
             <p>Procurando o horário disponível mais próximo...</p>
           </div>
-          <div className="date-carousel" ref={dateCarouselRef}>
-            {bookingDates.map((date) => {
-              const closed = isClosedBookingDate(date)
-              const active = !!selectDate && moment(selectDate).format('YYYY-MM-DD') === moment(date).format('YYYY-MM-DD')
-              return (
-                <button
-                  type="button"
-                  key={date.toISOString()}
-                  className={`date-card ${active ? 'is-active' : ''}`}
-                  disabled={closed}
-                  onClick={() => {
-                    onChangeSelectDate(date)
-                    getHours(date)
-                  }}
-                >
-                  <b>{date.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}</b>
-                  <strong>{date.getDate()}</strong>
-                  <small>{date.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small>
-                </button>
-              )
-            })}
-          </div>
+          <CalendarDate
+            value={selectDate}
+            selectDate={(date) => {
+              onChangeSelectDate(date)
+              getHours(date)
+            }}
+          />
           <h3 className="section-title section-title--spaced">Horários disponíveis</h3>
           <div className="time-legend">
             <span><i className="time-legend__swatch time-legend__swatch--free" /> Livre</span>

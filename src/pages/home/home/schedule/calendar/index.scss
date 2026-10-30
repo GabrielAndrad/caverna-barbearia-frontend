@@ -1,19 +1,21 @@
 .data-container {
   width: 100%;
+  flex: 0 0 auto;
   display: flex;
   justify-content: center;
-  margin: 0.25rem 0 0.5rem;
+  margin: 0.15rem 0 0.35rem;
 }
 
 .react-calendar {
   width: 100%;
   max-width: 100%;
-  background: var(--bg-card);
+  background: linear-gradient(180deg, #171717 0%, #101010 100%);
   color: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  line-height: 1.2em;
-  padding: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.2rem;
+  line-height: 1;
+  padding: 0.7rem 0.45rem 0.4rem;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
 }
 
 .react-calendar,
@@ -38,75 +40,130 @@
 
 .react-calendar__navigation {
   display: flex;
-  height: 2.4rem;
-  margin-bottom: 0.5rem;
+  align-items: center;
+  height: 2.15rem;
+  margin-bottom: 0.35rem;
+  padding: 0 0.2rem;
 }
 
 .react-calendar__navigation button {
-  min-width: 2.4rem;
-  border-radius: 0.6rem;
+  min-width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 999px;
   color: var(--white);
   text-transform: capitalize;
 }
 
+.react-calendar__navigation__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.react-calendar__navigation__arrow {
+  font-size: 1.25rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.06);
+}
+
 .react-calendar__navigation button:disabled {
-  color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.22);
+  background: transparent;
 }
 
 .react-calendar__navigation button:enabled:hover,
 .react-calendar__navigation button:enabled:focus {
-  background: var(--orange-dim);
+  background: rgba(217, 80, 35, 0.18);
 }
 
 .react-calendar__month-view__weekdays {
   text-align: center;
   text-transform: uppercase;
   font-weight: 700;
-  font-size: 0.68em;
-  color: var(--muted);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.42);
+  margin-bottom: 0.15rem;
 }
 
 .react-calendar__month-view__weekdays__weekday {
-  padding: 0.35em;
+  padding: 0.35rem 0 0.45rem;
 }
 
-.react-calendar__month-view__weekdays__weekday abbr {
+.react-calendar__month-view__weekdays__weekday abbr,
+.react-calendar__tile abbr {
   text-decoration: none;
+  cursor: inherit;
 }
 
 .react-calendar__month-view__days__day--weekend {
-  color: #ffb199;
+  color: inherit;
 }
 
 .react-calendar__month-view__days__day--neighboringMonth {
-  color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.34);
 }
 
 .react-calendar__tile {
-  max-width: 100%;
-  padding: 0.7em 0.2em;
-  background: none;
-  text-align: center;
-  border-radius: 0.55rem;
-}
-
-.react-calendar__tile:disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 14.2857%;
+  flex: 0 0 14.2857%;
+  height: 2.45rem;
+  padding: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.22);
+  background-color: transparent;
+  text-align: center;
 }
 
+.react-calendar__tile abbr {
+  width: 2.05rem;
+  height: 2.05rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.react-calendar__tile:disabled,
+.react-calendar__tile:disabled.react-calendar__month-view__days__day--weekend,
 .react-calendar__tile:enabled:hover,
-.react-calendar__tile:enabled:focus {
-  background: var(--orange-dim);
+.react-calendar__tile:enabled:focus,
+.react-calendar__tile--now,
+.react-calendar__tile--now:enabled:hover,
+.react-calendar__tile--now:enabled:focus {
+  background: transparent;
+  background-color: transparent;
+  color: inherit;
 }
 
-.react-calendar__tile--now {
-  background: var(--orange-dim);
+.react-calendar__tile:disabled,
+.react-calendar__tile:disabled.react-calendar__month-view__days__day--weekend {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.react-calendar__tile:enabled:hover abbr,
+.react-calendar__tile:enabled:focus abbr {
+  background: rgba(217, 80, 35, 0.16);
+}
+
+.react-calendar__tile--now:not(.react-calendar__tile--active) abbr {
+  box-shadow: inset 0 0 0 1.5px var(--orange);
 }
 
 .react-calendar__tile--active,
 .react-calendar__tile--active:enabled:hover,
 .react-calendar__tile--active:enabled:focus {
+  background: transparent;
+  background-color: transparent;
+  color: var(--white);
+}
+
+.react-calendar__tile--active abbr,
+.react-calendar__tile--active:enabled:hover abbr,
+.react-calendar__tile--active:enabled:focus abbr {
   background: var(--orange);
   color: var(--white);
+  box-shadow: 0 8px 16px rgba(217, 80, 35, 0.35);
 }
