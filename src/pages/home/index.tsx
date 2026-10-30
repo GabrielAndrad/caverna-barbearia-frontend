@@ -8,12 +8,14 @@ const Dashboard = () => {
 
   return (
     <div className="phone">
-      {menu === 'home' && (
-        <Home changeMenu={(nextMenu) => setMenu(nextMenu)} />
-      )}
-      {menu === 'my-account' && (
-        <MyAccount changeMenu={(nextMenu) => setMenu(nextMenu)} />
-      )}
+      <div key={menu} className="page-transition">
+        {menu === 'home' && (
+          <Home changeMenu={(nextMenu) => setMenu(nextMenu)} />
+        )}
+        {menu === 'my-account' && (
+          <MyAccount changeMenu={(nextMenu) => setMenu(nextMenu)} />
+        )}
+      </div>
     </div>
   )
 }

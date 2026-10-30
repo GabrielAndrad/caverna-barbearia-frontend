@@ -27,6 +27,7 @@ const Home: React.FunctionComponent<IProps> = ({
   }
 
   return (
+    <div key="landing" className="page-transition">
     <section className="screen landing">
       <header className="landing-header">
         <span className="landing-header__schedule">
@@ -64,6 +65,7 @@ const Home: React.FunctionComponent<IProps> = ({
         <Footer />
       </div>
     </section>
+    </div>
   )
 }
 

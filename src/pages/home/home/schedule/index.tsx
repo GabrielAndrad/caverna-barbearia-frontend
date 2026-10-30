@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './index.scss'
 import img from '../../../../assets/logo.png'
 import degradeIcon from '../../../../assets/visual/service-icons/degrade.png'
@@ -55,6 +55,8 @@ const Schedule:React.FunctionComponent<IProps> = ({
   const [modalEnd,openModalEnd]= useState('')
   const [quickLoading, setQuickLoading] = useState(false)
   const bookingDates = listBookingDates()
+  const timesSectionRef = useRef<HTMLDivElement>(null)
+  const shouldScrollTimes = useRef(false)
 
   const scheduleTypes = [{
     id: 1,
@@ -204,6 +206,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
           return
         }
 
+        shouldScrollTimes.current = true
         onChangeSelectDate(dates[index])
         getHours(dates[index])
         setScheduleSelected({
@@ -225,6 +228,16 @@ const Schedule:React.FunctionComponent<IProps> = ({
 
     search(0)
   }
+
+  useEffect(() => {
+    if (!shouldScrollTimes.current || isLoading || !selectDate) return
+    shouldScrollTimes.current = false
+    const node = timesSectionRef.current
+    if (!node) return
+    requestAnimationFrame(() => {
+      node.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }, [isLoading, hoursSelected, selectDate])
 
   const handleBack = () => {
     if (steps === 'infos' && !typeSelected.title) {
@@ -335,19 +348,31 @@ const Schedule:React.FunctionComponent<IProps> = ({
     </header>
   )
 
+  const scheduleView = modalEnd
+    ? 'end'
+    : steps === 'review'
+      ? 'review'
+      : steps === 'user'
+        ? 'user'
+        : typeSelected.title
+          ? 'calendar'
+          : 'services'
+
   if (modalEnd) {
     return (
-      <ModalScheduleEnd
-        openModalConfirm={openModalEnd}
-        scheduleId={modalEnd}
-        setShowSchedule={() => setShowSchedule(false)}
-        scheduleSelected={scheduleSelected}
-      />
+      <div key="end" className="page-transition">
+        <ModalScheduleEnd
+          openModalConfirm={openModalEnd}
+          scheduleId={modalEnd}
+          setShowSchedule={() => setShowSchedule(false)}
+          scheduleSelected={scheduleSelected}
+        />
+      </div>
     )
   }
 
   return(
-    <>
+    <div key={scheduleView} className="page-transition">
       <ToastContainer/>
       {steps === 'infos' && !typeSelected.title && (
         <section className="screen services-screen">
@@ -357,7 +382,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
             {scheduleTypes.map((item) => {
               const { name, duration } = splitServiceLabel(item.title)
               return (
-                <li key={item.id} onClick={() => handleTypes(item)} className="schedule-list-item">
+                <li key={item.id} onClick={() => handleTypes(item)} className="schedule-list-item" style={{ animationDelay: `${item.id * 35}ms` }}>
                   <div className="schedule-list-item__main">
                     <span className="schedule-list-item__icon">
                       <img src={serviceIcons[item.id] || img} alt="" />
@@ -415,10 +440,12 @@ const Schedule:React.FunctionComponent<IProps> = ({
           <CalendarDate
             value={selectDate}
             selectDate={(date) => {
+              shouldScrollTimes.current = true
               onChangeSelectDate(date)
               getHours(date)
             }}
           />
+          <div ref={timesSectionRef}>
           <h3 className="section-title section-title--spaced">Horários disponíveis</h3>
           <div className="time-legend">
             <span><i className="time-legend__swatch time-legend__swatch--free" /> Livre</span>
@@ -436,7 +463,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
               return (
                 <button
                   type="button"
-                  key={el.value}
+                  key={`${selectDate}-${el.value}`}
                   className={`time-chip ${selected && !el.disabled ? 'is-active' : ''} ${blocked ? 'is-disabled' : ''}`}
                   onClick={() => {
                     !el.disabled && !(typeSelected.time === 2 && (hoursSelected[index + 1] ? hoursSelected[index + 1].disabled : true))
@@ -457,6 +484,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
                 </button>
               )
             })}
+          </div>
           </div>
           <footer className="calendar-footer">
             <button
@@ -557,7 +585,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
           </footer>
         </section>
       )}
-    </>
+    </div>
   )
 }
 
