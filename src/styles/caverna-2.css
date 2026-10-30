@@ -200,7 +200,7 @@ main {
 .landing-header__user {
   width: 2.4rem;
   height: 2.4rem;
-  background: #000);
+  background: #000;
   display: grid;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.8);
@@ -384,8 +384,8 @@ main {
   border-radius: 0.2rem;
   display: inline-block;
 }
-.time-legend__swatch--free { background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.28); }
-.time-legend__swatch--taken { background: #585858; }
+.time-legend__swatch--free { background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.35); }
+.time-legend__swatch--taken { background: #000000; border: 1px solid rgba(255, 255, 255, 0.45); }
 .time-legend__swatch--selected { background: var(--orange); box-shadow: 0 0 0 2px rgba(217, 80, 35, 0.25); }
 .calendar-screen .calendar-times {
   display: grid;
@@ -407,11 +407,11 @@ main {
   font-size: .85rem;
   font-weight: 600;
   border-radius: .75rem;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  color: #111111;
   opacity: 1;
-  -webkit-text-fill-color: #ffffff;
+  -webkit-text-fill-color: #111111;
 }
 .calendar-times .time-chip span {
   padding: 0;
@@ -434,8 +434,8 @@ main {
 }
 .calendar-times .time-chip.is-disabled,
 .calendar-times .time-chip.is-disabled span {
-  background: #585858;
-  border-color: #585858;
+  background: #000000;
+  border-color: #000000;
   color: #ffffff;
   opacity: 1;
   -webkit-text-fill-color: #ffffff;
@@ -1305,8 +1305,8 @@ main {
 .calendar-times .time-chip.is-disabled,
 .calendar-times .time-chip.is-disabled span {
   opacity: 1;
-  background: #585858;
-  border-color: #585858;
+  background: #000000;
+  border-color: #000000;
   color: #ffffff;
   -webkit-text-fill-color: #ffffff;
 }

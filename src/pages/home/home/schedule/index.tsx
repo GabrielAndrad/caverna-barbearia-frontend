@@ -402,7 +402,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
           <h3 className="section-title section-title--spaced">Horários disponíveis</h3>
           <div className="time-legend">
             <span><i className="time-legend__swatch time-legend__swatch--free" /> Livre</span>
-            <span><i className="time-legend__swatch time-legend__swatch--taken" /> Ocupado</span>
+            <span><i className="time-legend__swatch time-legend__swatch--taken" /> Agendado</span>
             <span><i className="time-legend__swatch time-legend__swatch--selected" /> Selecionado</span>
           </div>
           <div className="time-slots calendar-times">
