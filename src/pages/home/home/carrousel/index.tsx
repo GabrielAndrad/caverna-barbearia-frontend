@@ -22,11 +22,10 @@ const toGalleryItem = (src: string): GalleryItem => ({
 })
 
 const works: GalleryItem[] = [
-  work1,
-  work8,
   work2,
-  work3,
   work7,
+  work3,
+  work8,
   work4,
   work5,
   work6,
