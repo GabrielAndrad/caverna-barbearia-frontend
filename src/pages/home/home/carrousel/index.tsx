@@ -1,10 +1,9 @@
 import React, { useState } from 'react'
 import './index.scss'
-import work1 from '../../../../assets/visual/work-1.png'
 import work2 from '../../../../assets/visual/work-2.png'
 import work3 from '../../../../assets/visual/work-3.png'
 import work4 from '../../../../assets/visual/work-4.png'
-import work5 from '../../../../assets/visual/work-5.png'
+// import work5 from '../../../../assets/visual/work-5.png'
 import work6 from '../../../../assets/visual/work-6.jpeg'
 import work7 from '../../../../assets/visual/work-7.jpeg'
 import work8 from '../../../../assets/visual/work-8.mp4'
@@ -27,7 +26,6 @@ const works: GalleryItem[] = [
   work3,
   work8,
   work4,
-  work5,
   work6,
 ].map(toGalleryItem)
 
