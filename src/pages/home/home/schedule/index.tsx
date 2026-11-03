@@ -43,6 +43,22 @@ const nextSlotBlocksDouble = (hours, index) => {
   return Boolean(next.disabled)
 }
 
+const isPastBookingSlot = (dateValue, hourValue) => {
+  if (!dateValue || !hourValue) return true
+  const [h, m = 0, s = 0] = String(hourValue).split(':').map(Number)
+  const slot = new Date(dateValue)
+  if (Number.isNaN(slot.getTime())) return true
+  slot.setHours(h || 0, m || 0, s || 0, 0)
+  return slot.getTime() <= Date.now()
+}
+
+const isSlotAvailable = (hours, el, index, serviceTime, dateValue) => {
+  if (!el || el.disabled || el.isPast) return false
+  if (dateValue && isPastBookingSlot(dateValue, el.value)) return false
+  if (serviceTime === 2) return !nextSlotBlocksDouble(hours, index)
+  return true
+}
+
 
 const Schedule:React.FunctionComponent<IProps> = ({
   changeMenu
@@ -201,10 +217,9 @@ const Schedule:React.FunctionComponent<IProps> = ({
 
       getHoursByDate(dates[index]).subscribe((response) => {
         const hours = response || []
-        const found = hours.find((el, hourIndex) => {
-          if (typeSelected.time === 2) return !el.disabled && !nextSlotBlocksDouble(hours, hourIndex)
-          return !el.disabled
-        })
+        const found = hours.find((el, hourIndex) =>
+          isSlotAvailable(hours, el, hourIndex, typeSelected.time, dates[index])
+        )
 
         if (!found) {
           search(index + 1)
@@ -461,16 +476,15 @@ const Schedule:React.FunctionComponent<IProps> = ({
             {selectDate && hoursSelected.map((el) => {
               const index = hoursSelected.map(hour => hour.value).indexOf(el.value)
               const selected = el.value === scheduleSelected?.hour
-              const blocked = typeSelected.time === 2
-                ? (el.disabled || (!selected && nextSlotBlocksDouble(hoursSelected, index)))
-                : el.disabled
+              const available = isSlotAvailable(hoursSelected, el, index, typeSelected.time, selectDate)
+              const blocked = !available && !selected
               return (
                 <button
                   type="button"
                   key={`${selectDate}-${el.value}`}
-                  className={`time-chip ${selected && !el.disabled ? 'is-active' : ''} ${blocked ? 'is-disabled' : ''}`}
+                  className={`time-chip ${selected && available ? 'is-active' : ''} ${!available ? 'is-disabled' : ''}`}
                   onClick={() => {
-                    !el.disabled && !(typeSelected.time === 2 && nextSlotBlocksDouble(hoursSelected, index))
+                    available
                       ? handleSelectHours(el)
                       : toast.error('Este horário não está disponivel no momento!', {
                         position: "bottom-right",
