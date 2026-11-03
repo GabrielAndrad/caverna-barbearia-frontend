@@ -37,6 +37,12 @@ const splitServiceLabel = (title: string) => {
   return { name: match[1], duration: match[2] }
 }
 
+const nextSlotBlocksDouble = (hours, index) => {
+  const next = hours[index + 1]
+  if (!next || next.afterHours) return false
+  return Boolean(next.disabled)
+}
+
 
 const Schedule:React.FunctionComponent<IProps> = ({
   changeMenu
@@ -196,8 +202,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
       getHoursByDate(dates[index]).subscribe((response) => {
         const hours = response || []
         const found = hours.find((el, hourIndex) => {
-          const nextDisabled = hours[hourIndex + 1] ? hours[hourIndex + 1].disabled : true
-          if (typeSelected.time === 2) return !el.disabled && !nextDisabled
+          if (typeSelected.time === 2) return !el.disabled && !nextSlotBlocksDouble(hours, hourIndex)
           return !el.disabled
         })
 
@@ -456,9 +461,8 @@ const Schedule:React.FunctionComponent<IProps> = ({
             {selectDate && hoursSelected.map((el) => {
               const index = hoursSelected.map(hour => hour.value).indexOf(el.value)
               const selected = el.value === scheduleSelected?.hour
-              const nextBlocked = hoursSelected[index + 1] ? hoursSelected[index + 1].disabled : true
               const blocked = typeSelected.time === 2
-                ? (el.disabled || (!selected && nextBlocked))
+                ? (el.disabled || (!selected && nextSlotBlocksDouble(hoursSelected, index)))
                 : el.disabled
               return (
                 <button
@@ -466,7 +470,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
                   key={`${selectDate}-${el.value}`}
                   className={`time-chip ${selected && !el.disabled ? 'is-active' : ''} ${blocked ? 'is-disabled' : ''}`}
                   onClick={() => {
-                    !el.disabled && !(typeSelected.time === 2 && (hoursSelected[index + 1] ? hoursSelected[index + 1].disabled : true))
+                    !el.disabled && !(typeSelected.time === 2 && nextSlotBlocksDouble(hoursSelected, index))
                       ? handleSelectHours(el)
                       : toast.error('Este horário não está disponivel no momento!', {
                         position: "bottom-right",
