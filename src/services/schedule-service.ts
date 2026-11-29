@@ -13,7 +13,9 @@ export interface ISchedule{
      dateRegister:String,
      typeCut:{
        title:String,
-       price:String
+       price:String,
+       time:Number,
+       id:Number
      }
   
 }

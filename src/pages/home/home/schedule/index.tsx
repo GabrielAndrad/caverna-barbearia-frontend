@@ -3,14 +3,10 @@ import './index.scss'
 import img from '../../../../assets/logo.png'
 import degradeIcon from '../../../../assets/visual/service-icons/degrade.png'
 import degradeBrowIcon from '../../../../assets/visual/service-icons/degrade-sobrancelha.png'
-import tradicionalIcon from '../../../../assets/visual/service-icons/tradicional.png'
-import tradicionalBrowIcon from '../../../../assets/visual/service-icons/tradicional-sobrancelha.png'
 import barbaIcon from '../../../../assets/visual/service-icons/barba.png'
 import barbaOzonioIcon from '../../../../assets/visual/service-icons/barba-ozonio.png'
 import cabeloBarbaIcon from '../../../../assets/visual/service-icons/cabelo-barba.png'
-import comboIcon from '../../../../assets/visual/service-icons/cabelo-barba-sobrancelha.png'
 import comboOzonioIcon from '../../../../assets/visual/service-icons/combo-ozonio.png'
-import sobrancelhaIcon from '../../../../assets/visual/service-icons/sobrancelha.png'
 import pezinhoIcon from '../../../../assets/visual/service-icons/pezinho.png'
 import storeSchedule from '../../../../store/schedule-store'
 import moment from 'moment'
@@ -37,10 +33,17 @@ const splitServiceLabel = (title: string) => {
   return { name: match[1], duration: match[2] }
 }
 
+const timeToMinutes = (value: string) => {
+  const [hour = 0, minute = 0] = String(value).split(':').map(Number)
+  return hour * 60 + minute
+}
+
 const nextSlotBlocksDouble = (hours, index) => {
+  const current = hours[index]
   const next = hours[index + 1]
-  if (!next || next.afterHours) return false
-  return Boolean(next.disabled)
+  if (!current || !next) return true
+  if (timeToMinutes(next.value) - timeToMinutes(current.value) !== 40) return true
+  return Boolean(next.disabled || next.isPast)
 }
 
 const isPastBookingSlot = (dateValue, hourValue) => {
@@ -82,73 +85,49 @@ const Schedule:React.FunctionComponent<IProps> = ({
 
   const scheduleTypes = [{
     id: 1,
-    title: 'Degradê (1 hora)',
+    title: 'Cabelo (degradê ou tradicional) (40 minutos)',
     value: 'R$ 40,00',
-    time: 2
+    time: 1
   }, {
     id: 2,
-    title: 'Degradê e sobrancelha (1 hora)',
+    title: 'Cabelo e sobrancelha (40 minutos)',
     value: 'R$ 45,00',
-    time: 2
+    time: 1
   }, {
     id: 3,
-    title: 'Tradicional (30 minutos)',
-    value: 'R$ 35,00',
+    title: 'Barba (40 minutos)',
+    value: 'R$ 40,00',
     time: 1
   }, {
     id: 4,
-    title: 'Tradicional e sobrancelha (30 minutos)',
-    value: 'R$ 40,00',
+    title: 'Barba (com vapor de ozônio) (40 minutos)',
+    value: 'R$ 50,00',
     time: 1
   }, {
     id: 5,
-    title: 'Barba (30 minutos)',
-    value: 'R$ 35,00',
-    time: 1
+    title: 'Cabelo e barba (1 hora e 20 minutos)',
+    value: 'R$ 80,00',
+    time: 2
   }, {
     id: 6,
-    title: 'Barba (com vapor de ozônio) (30 minutos)',
-    value: 'R$ 45,00',
-    time: 1
+    title: 'Cabelo e barba (com vapor de ozônio) (1 hora e 20 minutos)',
+    value: 'R$ 90,00',
+    time: 2
   }, {
     id: 7,
-    title: 'Cabelo e barba (1 hora)',
-    value: 'R$ 70,00',
-    time: 2
-  }, {
-    id: 8,
-    title: 'Cabelo, barba e sobrancelha (1 hora)',
-    value: 'R$ 75,00',
-    time: 2
-  }, {
-    id: 9,
-    title: 'Cabelo, barba e sobrancelha (com vapor de ozônio) (1 hora)',
-    value: 'R$ 85,00',
-    time: 2
-  }, {
-    id: 10,
-    title: 'Sobrancelha (na Gillette) (30 minutos)',
-    value: 'R$ 10,00',
-    time: 1
-  }, {
-    id: 11,
-    title: 'Pezinho (30 minutos)',
-    value: 'R$ 15,00',
+    title: 'Pezinho (40 minutos)',
+    value: 'R$ 25,00',
     time: 1
   }]
 
   const serviceIcons = {
     1: degradeIcon,
     2: degradeBrowIcon,
-    3: tradicionalIcon,
-    4: tradicionalBrowIcon,
-    5: barbaIcon,
-    6: barbaOzonioIcon,
-    7: cabeloBarbaIcon,
-    8: comboIcon,
-    9: comboOzonioIcon,
-    10: sobrancelhaIcon,
-    11: pezinhoIcon
+    3: barbaIcon,
+    4: barbaOzonioIcon,
+    5: cabeloBarbaIcon,
+    6: comboOzonioIcon,
+    7: pezinhoIcon
   }
 
   const handleTypes = (item) => {
@@ -169,7 +148,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
         },
         dateRegister:moment(new Date()).format('DD/MM/YYYY'),
         hour: item.value,
-        time:item.time,
+        time:typeSelected.time,
         date: selectDate,
         user: {
           name:'',
@@ -272,24 +251,65 @@ const Schedule:React.FunctionComponent<IProps> = ({
   }
   const saveSchedule = () => {
     setLoading(true)
-    saveScheduleApi(scheduleSelected)
-    .subscribe(response => {
+    getHoursByDate(scheduleSelected.date).subscribe((latestHours) => {
+      const selectedIndex = (latestHours || []).findIndex((hour) => hour.value === scheduleSelected.hour)
+      const selectedHour = selectedIndex >= 0 ? latestHours[selectedIndex] : null
+      const stillAvailable = selectedHour && isSlotAvailable(
+        latestHours,
+        selectedHour,
+        selectedIndex,
+        typeSelected.time,
+        scheduleSelected.date
+      )
+
+      if (!stillAvailable) {
+        setLoading(false)
+        getHours(scheduleSelected.date)
+        setStep('infos')
+        toast.error('Este horário acabou de ser reservado. Escolha outro horário.', {
+          position: "top-right",
+          autoClose: 8000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "light",
+        })
+        return
+      }
+
+      saveScheduleApi(scheduleSelected)
+        .subscribe(response => {
+          setLoading(false)
+          openModalEnd(response.scheduleModel._id)
+          toast.success('Agendamento cadastrado com sucesso!', {
+            position: "bottom-right",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "light",
+          })
+        }, err => {
+          setLoading(false)
+          console.log(err)
+          toast.error('Falha ao salvar agendamento, ' + err.data, {
+            position: "top-right",
+            autoClose: 8000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "light",
+          })
+        })
+    }, () => {
       setLoading(false)
-      openModalEnd(response.scheduleModel._id)
-      toast.success('Agendamento cadastrado com sucesso!', {
-        position: "bottom-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "light",
-        });
-    },err => {
-      setLoading(false)
-      console.log(err)
-      toast.error('Falha ao salvar agendamento, ' + err.data, {
+      toast.error('Não foi possível confirmar a disponibilidade. Tente novamente.', {
         position: "top-right",
         autoClose: 8000,
         hideProgressBar: false,
@@ -298,7 +318,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
         draggable: true,
         progress: undefined,
         theme: "light",
-        });
+      })
     })
   }
 
@@ -498,7 +518,7 @@ const Schedule:React.FunctionComponent<IProps> = ({
                       })
                   }}
                 >
-                  {!isLoading && <span>{el.value.replace(':00', '')}</span>}
+                  {!isLoading && <span>{el.value.slice(0, 5)}</span>}
                 </button>
               )
             })}

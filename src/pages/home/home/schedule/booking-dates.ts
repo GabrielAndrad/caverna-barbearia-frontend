@@ -1,16 +1,35 @@
-export function isClosedBookingDate(date: Date) {
+const IS_DEZEMBRO = true
+
+const YEAR_END_CLOSED_DATES = new Set([
+  '2026-12-24',
+  '2026-12-25',
+  '2026-12-30',
+  '2026-12-31',
+  '2027-01-01',
+  '2027-01-02'
+])
+
+const YEAR_END_OPEN_DATES = new Set([
+  '2026-12-19',
+  '2026-12-20',
+  '2026-12-21',
+  '2026-12-26',
+  '2026-12-27',
+  '2026-12-28'
+])
+
+const dateKey = (date: Date) => {
   const year = date.getFullYear()
-  const month = date.getMonth()
-  const day = date.getDate()
-  const isDec2025 = year === 2025 && month === 11
-  const isJan2026 = year === 2026 && month === 0
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
 
-  if (isDec2025) {
-    if ([25, 31].includes(day)) return true
-    if (day >= 16 && day <= 30) return false
-  }
+export function isClosedBookingDate(date: Date) {
+  const key = dateKey(date)
 
-  if (isJan2026 && day >= 1 && day <= 12) return true
+  if (IS_DEZEMBRO && YEAR_END_CLOSED_DATES.has(key)) return true
+  if (IS_DEZEMBRO && YEAR_END_OPEN_DATES.has(key)) return false
 
   return date.getDay() === 0 || date.getDay() === 1
 }
@@ -19,7 +38,7 @@ export function getMaxBookingDate() {
   const today = new Date()
   const defaultMaxDate = new Date(today)
   defaultMaxDate.setDate(today.getDate() + 30)
-  const specialMaxDate = new Date(2026, 0, 12)
+  const specialMaxDate = IS_DEZEMBRO ? new Date(2027, 0, 2) : defaultMaxDate
   return defaultMaxDate > specialMaxDate ? defaultMaxDate : specialMaxDate
 }
 

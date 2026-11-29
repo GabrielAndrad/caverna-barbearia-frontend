@@ -6,7 +6,7 @@ import store from '../../../store/my-account-store'
 import './index.scss'
 import ReactTooltip from 'react-tooltip';
 import moment from 'moment';
-import { ToastContainer } from 'react-toastify';
+import { ToastContainer, toast } from 'react-toastify';
 import Schedules from './schedules';
 import Infos from './infos';
 import clock from '../../../assets/clock.png'
