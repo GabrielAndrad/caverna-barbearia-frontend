@@ -497,7 +497,6 @@ const Schedule:React.FunctionComponent<IProps> = ({
               const index = hoursSelected.map(hour => hour.value).indexOf(el.value)
               const selected = el.value === scheduleSelected?.hour
               const available = isSlotAvailable(hoursSelected, el, index, typeSelected.time, selectDate)
-              const blocked = !available && !selected
               return (
                 <button
                   type="button"
