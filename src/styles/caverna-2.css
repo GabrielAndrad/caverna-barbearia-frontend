@@ -702,6 +702,361 @@ main {
   z-index: 2;
 }
 
+.surprise-countdown {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 22rem);
+  padding: 1.35rem 1rem 1.1rem;
+  border: 1px solid rgba(245, 126, 56, 0.62);
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, rgba(31, 22, 17, 0.96), rgba(9, 9, 9, 0.96));
+  color: var(--white);
+  text-align: center;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.5), 0 0 35px rgba(245, 126, 56, 0.13);
+  backdrop-filter: blur(12px);
+}
+
+.surprise-countdown::before {
+  position: absolute;
+  top: -5rem;
+  left: 50%;
+  z-index: -1;
+  width: 13rem;
+  height: 9rem;
+  border-radius: 50%;
+  background: rgba(245, 126, 56, 0.16);
+  content: '';
+  filter: blur(24px);
+  transform: translateX(-50%);
+}
+
+.surprise-countdown__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(245, 126, 56, 0.42);
+  border-radius: 999px;
+  background: rgba(245, 126, 56, 0.1);
+  color: var(--orange);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.surprise-countdown strong {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.surprise-countdown p {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.surprise-countdown__message {
+  max-width: 20rem;
+  margin: 0.7rem auto 0 !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-size: 0.74rem !important;
+  line-height: 1.85;
+}
+
+.surprise-countdown__timer {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+}
+
+.surprise-countdown__timer span {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.62rem 0.2rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.surprise-countdown__timer b {
+  color: var(--white);
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.surprise-countdown__timer small {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+}
+
+.surprise-countdown.is-released {
+  border-color: var(--orange);
+  box-shadow: 0 0 24px rgba(245, 126, 56, 0.24);
+}
+
+.site-release-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(245, 126, 56, 0.14), transparent 35%),
+    #050505;
+  color: var(--white);
+  overflow: hidden;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.site-release-gate__content {
+  display: flex;
+  width: min(100%, 25rem);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.site-release-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  margin-top: 0.1rem;
+}
+
+.site-release-socials a {
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  place-items: center;
+  border: 1px solid rgba(245, 126, 56, 0.72);
+  border-radius: 50%;
+  color: var(--orange);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.site-release-socials a:hover {
+  background: var(--orange);
+  color: #080808;
+  transform: translateY(-2px);
+}
+
+.site-release-socials svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-release-socials svg path:last-child,
+.site-release-socials svg circle:last-child {
+  fill: currentColor;
+  stroke: none;
+}
+
+.surprise-countdown__logo {
+  display: block;
+  width: 3.8rem;
+  height: 3.8rem;
+  margin: 0 auto 0.1rem;
+  border: 1px solid rgba(245, 126, 56, 0.5);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 26px rgba(245, 126, 56, 0.22);
+}
+
+.site-release-gate .surprise-countdown {
+  width: 100%;
+  max-width: 25rem;
+}
+
+.site-release-gate .surprise-countdown strong {
+  font-size: 1.35rem;
+}
+
+.site-release-gate .surprise-countdown__timer {
+  gap: 0.55rem;
+}
+
+.site-release-gate .surprise-countdown__timer b {
+  font-size: 1.85rem;
+}
+
+.site-release-gate__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Composição da tela de espera: logo, chamada, contador e redes sociais. */
+.site-release-gate {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(245, 126, 56, 0.14), transparent 35%),
+    #050505;
+}
+
+.site-release-gate::before,
+.site-release-gate::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.site-release-gate::before {
+  display: none;
+}
+
+.site-release-gate::after {
+  display: none;
+}
+
+.site-release-gate__content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 52rem);
+  transform: translateY(-2.5rem);
+}
+
+.site-release-gate .surprise-countdown {
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.site-release-gate .surprise-countdown::before,
+.site-release-gate .surprise-countdown__eyebrow {
+  display: none;
+}
+
+.site-release-gate .surprise-countdown__logo {
+  width: clamp(7.5rem, 20vw, 10rem);
+  height: clamp(7.5rem, 20vw, 10rem);
+  margin: 0 auto 1.35rem;
+  border: 4px solid #d85023;
+  background: #050507;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.38);
+}
+
+.site-release-gate .surprise-countdown strong {
+  margin: 0;
+  color: #f5f6f2;
+  font-size: clamp(2rem, 6.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+}
+
+.site-release-gate .surprise-countdown__message {
+  max-width: 33rem;
+  margin: 0.85rem auto 0 !important;
+  color: rgba(245, 246, 242, 0.72) !important;
+  font-size: clamp(0.76rem, 2vw, 0.95rem) !important;
+  line-height: 1.55;
+}
+
+.site-release-gate .surprise-countdown__timer {
+  width: min(100%, 42rem);
+  gap: clamp(0.5rem, 2.6vw, 1.35rem);
+  margin-top: 1.45rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.site-release-gate .surprise-countdown__timer span {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: clamp(2.8rem, 11vw, 5rem);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.site-release-gate .surprise-countdown__timer span:not(:last-child)::after {
+  position: absolute;
+  top: -0.08em;
+  right: clamp(-1.1rem, -2.3vw, -0.45rem);
+  color: var(--orange);
+  content: ':';
+  font-size: clamp(2rem, 8vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1;
+  opacity: 0.78;
+}
+
+.site-release-gate .surprise-countdown__timer b {
+  color: var(--orange);
+  font-family: var(--font-body);
+  font-size: clamp(2.7rem, 10vw, 5.4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  text-shadow: 0 0 12px rgba(245, 126, 56, 0.34), 0 5px 22px rgba(0, 0, 0, 0.42);
+  animation: countdownGlow 2.4s ease-in-out infinite;
+}
+
+.site-release-gate .surprise-countdown__timer small {
+  margin-top: 0.55rem;
+  color: rgba(245, 246, 242, 0.82);
+  font-size: clamp(0.5rem, 1.6vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+@keyframes countdownGlow {
+  0%, 100% { text-shadow: 0 0 12px rgba(245, 126, 56, 0.28), 0 5px 22px rgba(0, 0, 0, 0.42); }
+  50% { text-shadow: 0 0 23px rgba(245, 126, 56, 0.52), 0 5px 22px rgba(0, 0, 0, 0.42); }
+}
+
+.site-release-socials {
+  position: relative;
+  z-index: 2;
+  gap: 1.25rem;
+  margin: 1.35rem 0 0;
+}
+
+.site-release-socials a {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid rgba(245, 126, 56, 0.72);
+  border-radius: 0.45rem;
+  color: var(--orange);
+}
+
+.site-release-socials a:hover {
+  background: transparent;
+  color: #f7c44a;
+  transform: translateY(-2px);
+}
+
+.site-release-socials svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

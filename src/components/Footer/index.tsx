@@ -9,7 +9,7 @@ const Footer = () => {
       <strong>CAVERNA BARBEARIA</strong>
       <p>Siga a gente nas redes sociais</p>
       <div className="landing-footer__socials">
-        <a href="https://www.instagram.com/_capitao_cavernna/" target="_blank" rel="noreferrer" aria-label="Instagram">
+        <a href="https://www.instagram.com/cavernabarbearia__/" target="_blank" rel="noreferrer" aria-label="Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" className="social-icon__dot" /></svg>
         </a>
         <a href={`https://api.whatsapp.com/send?phone=5515997406083&text=${encodeURIComponent(texto)}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
